@@ -5,7 +5,7 @@ import os
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
-from jobfeed.feed import CITY_ALIASES, load, search
+from jobfeed.feed import load, normalize_city, search
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 DEFAULT_DATA_PATH = ROOT_DIR / "data" / "jobs.json"
@@ -34,10 +34,11 @@ def get_jobs_payload(query_params):
 
 
 def get_cities_payload():
-    """Return canonical city options from CITY_ALIASES and source count."""
+    """Return all unique normalized cities from the dataset and source count."""
     jobs = load(str(DEFAULT_DATA_PATH))
+    cities = sorted({normalize_city(j["city"]) for j in jobs if j.get("city")})
     return {
-        "cities": list(dict.fromkeys(CITY_ALIASES.values())),
+        "cities": cities,
         "total": len(jobs),
     }
 
