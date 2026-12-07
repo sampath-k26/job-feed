@@ -1,6 +1,8 @@
 ## What Broke & What Changed
-- **Test 1 (`normalize_city`):** City lookup was case-sensitive; fixed by calling `.lower()` in `normalize_city` in `jobfeed/feed.py`.
-- **Test 2 (`min_years`):** `min_years` returned the last element of `nums` (max years) when present; changed it to return the first element (`nums[0]`).
-- **Test 3 (`dedupe`):** Duplicate detection was case-sensitive; added `.lower()` to the job fields when adding keys to `seen` in `dedupe`.
-- **Backend (`search`):** Added `search(jobs, city=None, role_contains=None, fresher_only=True)` in `jobfeed/feed.py` to dedupe, filter by fresher status/normalized city/title substring, and sort newest first by `posted_on`.
-- **Thrown away:** Nothing thrown away; all existing function names and `tests/test_feed.py` were left unchanged.
+- **Test 1 (`normalize_city`):** City lookup was case-sensitive; fixed with `.lower()` in `jobfeed/feed.py`.
+- **Test 2 (`min_years`):** Returned last number in `nums` (max) instead of first; changed to `nums[0]`.
+- **Test 3 (`dedupe`):** Key comparison was case-sensitive; lowercased `company`, `title`, and `city` in `seen`.
+- **Backend & API:** Added `search()` in `jobfeed/feed.py`, stdlib HTTP server (`jobfeed/server.py`), and Vercel endpoints (`api/jobs.py`, `api/cities.py`).
+- **Frontend & Deploy:** Built mobile-first React UI in `frontend/` (`CITY_ALIASES` dropdown, search input, `Freshers Only` toggle, 404 page) wired to `/jobs` & `/api/cities` via `vercel.json`.
+- **Vercel fix:** Removed `"functions"` from `vercel.json` (fixed `[unused_function]`), added `class handler`, and added `requirements.txt`.
+- **Thrown away:** Deleted temporary duplicated `frontend/src/data/jobs.json`, `frontend/src/utils/feed.js`, and `frontend/vercel.json`; left `tests/test_feed.py` untouched.
