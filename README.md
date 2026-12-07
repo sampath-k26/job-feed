@@ -74,4 +74,4 @@ Returns all unique normalized cities dynamically computed from `data/jobs.json` 
 
 - **Repository:** https://github.com/sampath-k26/job-feed
 - **Vercel Deployment:** Deploy from the repository root (`./`) using `vercel.json` (builds `frontend/dist` and deploys `api/jobs.py` and `api/cities.py`).
-- **Live URL:** `<add-your-vercel-deployment-url-here>`
+- **Live URL:** `https://job-feed-frontend-iota.vercel.app/`
